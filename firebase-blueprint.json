@@ -1,0 +1,42 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "githubConnected": { "type": "boolean" }
+      },
+      "required": ["uid", "email"]
+    },
+    "Command": {
+      "title": "Command",
+      "description": "History of Gemini commands",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "intent": { "type": "string" },
+        "input": { "type": "string" },
+        "actions": { "type": "array", "items": { "type": "string" } },
+        "response": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "intent", "input", "actions", "response", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Public user profile data"
+    },
+    "/commands/{commandId}": {
+      "schema": "Command",
+      "description": "Command execution history"
+    }
+  }
+}

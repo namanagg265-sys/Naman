@@ -1,0 +1,7 @@
+{
+  "name": "Gemini AI",
+  "description": "A sophisticated AI companion powered by Gemini, featuring real-time history and Google authentication.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
